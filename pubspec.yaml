@@ -1,0 +1,59 @@
+name: chicknguess
+description: "A new Flutter project."
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.1
+
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  image_picker: ^1.1.2
+  intl: ^0.20.2
+  shared_preferences: ^2.3.3
+  flame: ^1.22.0
+  page_transition: ^2.1.0
+  equatable: ^2.0.7
+  flutter_bloc: ^8.1.3
+  bloc: ^8.1.2
+  flutter_inappwebview: ^6.1.5
+  cupertino_icons: ^1.0.8
+  flutter_flip_card: ^0.0.6
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+
+  flutter_lints: ^5.0.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  uses-material-design: true
+
+  assets:
+    - images/
+    - images/backCards/
+    - images/btns/
+    - images/cards/
+    - images/chickens/
+    - images/eggs/
+    - images/icons/
+    - images/other/
+    - images/stars/
+    - images/startBtns/
+    - images/titles/
+
+  fonts:
+    - family: Franklin
+      fonts:
+        - asset: font/FranklinGothicHeavy.ttf

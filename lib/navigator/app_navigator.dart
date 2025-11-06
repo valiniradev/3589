@@ -1,0 +1,90 @@
+import 'package:flutter/material.dart';
+import 'package:page_transition/page_transition.dart';
+
+import '../view/choose_level_screen/choose_level_screen.dart'
+    show ChooseLevelScreen;
+import '../view/game_screen/playing_screen.dart' show PlayingScreen;
+import '../view/loading_screen/loading_screen.dart';
+import '../view/menu_screen/menu_screen.dart' show MenuScreen;
+import '../view/account_screen/account_screen.dart' show AccountScreen;
+import '../view/settings_screen/settings_screen.dart' show SettingsScreen;
+
+sealed class AppNavigator {
+  const AppNavigator._();
+
+  static Route<dynamic> generateRoutes(RouteSettings settings) {
+    switch (settings.name) {
+      case LoadingScreen.route:
+        return PageTransition(
+          child: LoadingScreen(
+            onComplete: () {},
+            isFirstOpen: false,
+            isSecondOpen: false,
+          ),
+          isIos: false,
+          duration: Durations.medium1,
+          type: PageTransitionType.fade,
+        );
+      case MenuScreen.route:
+        return PageTransition(
+          child: MenuScreen(),
+          isIos: false,
+          duration: Durations.medium1,
+          type: PageTransitionType.fade,
+        );
+      case AccountScreen.route:
+        return PageTransition(
+          child: AccountScreen(),
+          isIos: false,
+          duration: Durations.medium1,
+          type: PageTransitionType.fade,
+        );
+      case SettingsScreen.route:
+        return PageTransition(
+          child: SettingsScreen(),
+          isIos: false,
+          duration: Durations.medium1,
+          type: PageTransitionType.fade,
+        );
+      case ChooseLevelScreen.route:
+        return PageTransition(
+          child: ChooseLevelScreen(),
+          isIos: false,
+          duration: Durations.medium1,
+          type: PageTransitionType.fade,
+        );
+      case PlayingScreen.route:
+        return PageTransition(
+          child: PlayingScreen(choosedLevel: 0),
+          isIos: false,
+          duration: Durations.medium1,
+          type: PageTransitionType.fade,
+        );
+
+      default:
+        throw Exception('Exeption route: ${settings.name}');
+    }
+  }
+}
+
+extension NavigationExtension on BuildContext {
+  void pop<T extends Object?>([T? result]) {
+    Navigator.of(this).pop(result);
+  }
+
+  Future<T?> push<T extends Object?>(String routeName, {Object? arguments}) {
+    return Navigator.of(this).pushNamed<T>(routeName, arguments: arguments);
+  }
+
+  Future<T?> pushNamedAndRemoveUntil<T extends Object?>(
+    String routeName, {
+    Object? arguments,
+    bool Function(Route<dynamic>)? predicate,
+  }) {
+    return Navigator.of(this).pushNamedAndRemoveUntil<T>(
+      routeName,
+      predicate ?? (route) => false,
+      arguments: arguments,
+    );
+  }
+}
