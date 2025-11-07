@@ -3,6 +3,10 @@ import 'package:page_transition/page_transition.dart';
 
 import '../view/choose_level_screen/choose_level_screen.dart'
     show ChooseLevelScreen;
+import '../view/daily_bonus_screen/daily_bonus_screen.dart'
+    show DailyBonusScreen;
+import '../view/daily_bonus_screen/daily_details_screen.dart'
+    show DailyDetailsScreen;
 import '../view/game_screen/playing_screen.dart' show PlayingScreen;
 import '../view/loading_screen/loading_screen.dart';
 import '../view/menu_screen/menu_screen.dart' show MenuScreen;
@@ -56,6 +60,20 @@ sealed class AppNavigator {
       case PlayingScreen.route:
         return PageTransition(
           child: PlayingScreen(choosedLevel: 0),
+          isIos: false,
+          duration: Durations.medium1,
+          type: PageTransitionType.fade,
+        );
+      case DailyBonusScreen.route:
+        return PageTransition(
+          child: DailyBonusScreen(),
+          isIos: false,
+          duration: Durations.medium1,
+          type: PageTransitionType.fade,
+        );
+      case DailyDetailsScreen.route:
+        return PageTransition(
+          child: DailyDetailsScreen(dayNum: 0),
           isIos: false,
           duration: Durations.medium1,
           type: PageTransitionType.fade,

@@ -140,3 +140,162 @@ final List<Map<String, String>> cards = [
     "riddle": "Straw hat, overalls, and dawn chores—I tend the seeds that feed the flock. Who am I?"
   },
 ];
+
+// Daily Wisdom Rewards
+const List<Map<String, dynamic>> days = [
+  {
+    "day": 1,
+    "wisdom": "The journey of a thousand miles begins with one step.",
+    "coins": 10
+  },
+  {
+    "day": 2,
+    "wisdom": "Fall down seven times, stand up eight.",
+    "coins": 20
+  },
+  {
+    "day": 3,
+    "wisdom": "The best time to plant a tree was 20 years ago. The second best time is now.",
+    "coins": 30
+  },
+  {
+    "day": 4,
+    "wisdom": "When the winds of change blow, some build walls, others build windmills.",
+    "coins": 40
+  },
+  {
+    "day": 5,
+    "wisdom": "A diamond is merely a lump of coal that handled stress exceptionally well.",
+    "coins": 50
+  },
+  {
+    "day": 6,
+    "wisdom": "The river that survives is the one that bends.",
+    "coins": 60
+  },
+  {
+    "day": 7,
+    "wisdom": "Empty your cup so that it may be filled.",
+    "coins": 70
+  },
+  {
+    "day": 8,
+    "wisdom": "The wise find pleasure in water; the virtuous find pleasure in hills.",
+    "coins": 10
+  },
+  {
+    "day": 9,
+    "wisdom": "Peace comes from within. Do not seek it without.",
+    "coins": 20
+  },
+  {
+    "day": 10,
+    "wisdom": "What we think, we become.",
+    "coins": 30
+  },
+  {
+    "day": 11,
+    "wisdom": "The present moment is the only time over which we have dominion.",
+    "coins": 40
+  },
+  {
+    "day": 12,
+    "wisdom": "If you want to know your past, look at your present. If you want to know your future, look at your present.",
+    "coins": 50
+  },
+  {
+    "day": 13,
+    "wisdom": "Do not dwell in the past, do not dream of the future, concentrate the mind on the present moment.",
+    "coins": 60
+  },
+  {
+    "day": 14,
+    "wisdom": "Three things cannot be long hidden: the sun, the moon, and the truth.",
+    "coins": 70
+  },
+  {
+    "day": 15,
+    "wisdom": "The sage does not try anything yet nothing is left undone.",
+    "coins": 10
+  },
+  {
+    "day": 16,
+    "wisdom": "Nature does not hurry, yet everything is accomplished.",
+    "coins": 20
+  },
+  {
+    "day": 17,
+    "wisdom": "A good traveler has no fixed plans and is not intent upon arriving.",
+    "coins": 30
+  },
+  {
+    "day": 18,
+    "wisdom": "At the center of your being you have the answer; you know who you are and you know what you want.",
+    "coins": 40
+  },
+  {
+    "day": 19,
+    "wisdom": "He who knows others is wise; he who knows himself is enlightened.",
+    "coins": 50
+  },
+  {
+    "day": 20,
+    "wisdom": "The soft overcomes the hard, the slow overcomes the fast.",
+    "coins": 60
+  },
+  {
+    "day": 21,
+    "wisdom": "Water is fluid, soft, and yielding. But water will wear away rock.",
+    "coins": 70
+  },
+  {
+    "day": 22,
+    "wisdom": "It does not matter how slowly you go as long as you do not stop.",
+    "coins": 10
+  },
+  {
+    "day": 23,
+    "wisdom": "Our greatest glory is not in never falling, but in rising every time we fall.",
+    "coins": 20
+  },
+  {
+    "day": 24,
+    "wisdom": "The man who moves a mountain begins by carrying away small stones.",
+    "coins": 30
+  },
+  {
+    "day": 25,
+    "wisdom": "Study the past if you would define the future.",
+    "coins": 40
+  },
+  {
+    "day": 26,
+    "wisdom": "Choose a job you love, and you will never have to work a day in your life.",
+    "coins": 50
+  },
+  {
+    "day": 27,
+    "wisdom": "Everything has beauty, but not everyone sees it.",
+    "coins": 60
+  },
+  {
+    "day": 28,
+    "wisdom": "Real knowledge is to know the extent of one's ignorance.",
+    "coins": 70
+  },
+  {
+    "day": 29,
+    "wisdom": "The superior man is modest in his speech but exceeds in his actions.",
+    "coins": 10
+  },
+  {
+    "day": 30,
+    "wisdom": "To see what is right and not do it is want of courage.",
+    "coins": 20
+  },
+  {
+    "day": 31,
+    "wisdom": "The greatest victory is that which requires no battle.",
+    "coins": 100
+  }
+];

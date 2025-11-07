@@ -69,7 +69,7 @@ class _AccountScreenState extends State<AccountScreen> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     TopBarGroup(
-                      titlePath: Assets.profile,
+                      titlePath: Assets.profileTitle,
                       leftIconPath: Assets.backIcon,
                       widget: SizedBox(height: 60),
                       leftIconCallback: context.pop,

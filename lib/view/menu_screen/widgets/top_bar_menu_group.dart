@@ -38,7 +38,7 @@ class TopBarMenuGroup extends StatelessWidget {
                   Image.asset(
                     height: 60,
                     width: 168,
-                    Assets.menu,
+                    Assets.menuTitle,
                     fit: BoxFit.fill,
                   ),
 

@@ -27,7 +27,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 TopBarGroup(
-                  titlePath: Assets.settings,
+                  titlePath: Assets.settingsTitle,
                   leftIconPath: Assets.backIcon,
                   widget: SizedBox(height: 60),
                   leftIconCallback: context.pop,

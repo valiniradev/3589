@@ -8,6 +8,7 @@ sealed class AppTexts {
 
   // 
     static const String tapToStart = 'tap to start';
+    static const String day = 'Day';
 
   static const String changePhoto = 'Choose photo';
   static const String userName = 'USERNAME';
@@ -21,4 +22,6 @@ sealed class AppTexts {
   static const String advanced = 'Advanced';
   static const String expert = 'Expert';
   static const String master = 'Master';
+
+
 }

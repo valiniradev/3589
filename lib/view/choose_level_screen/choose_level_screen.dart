@@ -11,6 +11,8 @@ import '../../app_core/desing/assets.dart' show Assets;
 import '../../app_core/desing/styles.dart' show AppTextStyles;
 import '../../app_core/desing/texts.dart' show AppTexts;
 import '../global_widgets/background.dart' show Background;
+import '../global_widgets/mystery_holder_container.dart'
+    show MysteryHolderContainer;
 import '../global_widgets/top_bar_group.dart' show TopBarGroup;
 
 class ChooseLevelScreen extends StatefulWidget {
@@ -58,15 +60,9 @@ class _ChooseLevelScreenState extends State<ChooseLevelScreen> {
                     ),
                     Align(
                       alignment: Alignment.center,
-                      child: Container(
+                      child: MysteryHolderContainer(
                         height: constraints.maxHeight * 0.74,
                         width: constraints.maxWidth * 0.94,
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
-                            image: AssetImage(Assets.mysteryHolder),
-                            fit: BoxFit.fill,
-                          ),
-                        ),
                         child: Padding(
                           padding: const EdgeInsets.only(top: 64, bottom: 70.0),
                           child: SingleChildScrollView(
@@ -98,33 +94,28 @@ class _ChooseLevelScreenState extends State<ChooseLevelScreen> {
                                         ),
                                       ),
                                       child: CupertinoButton(
-                                        onPressed:  () {
-                                                log('nnn ${levels[index]}');
-                                                Navigator.of(context).push(
-                                                  PageRouteBuilder(
-                                                    pageBuilder: (_, __, ___) =>
-                                                        PlayingScreen(
-                                                          choosedLevel: index,
-                                                        ),
-
-                                                    transitionDuration:
-                                                        const Duration(
-                                                          milliseconds: 250,
-                                                        ),
-                                                    transitionsBuilder:
-                                                        (
-                                                          _,
-                                                          opacity,
-                                                          __,
-                                                          child,
-                                                        ) => FadeTransition(
-                                                          opacity: opacity,
-                                                          child: child,
-                                                        ),
+                                        onPressed: () {
+                                          log('nnn ${levels[index]}');
+                                          Navigator.of(context).push(
+                                            PageRouteBuilder(
+                                              pageBuilder: (_, __, ___) =>
+                                                  PlayingScreen(
+                                                    choosedLevel: index,
                                                   ),
-                                                );
-                                              }
-                                            ,
+
+                                              transitionDuration:
+                                                  const Duration(
+                                                    milliseconds: 250,
+                                                  ),
+                                              transitionsBuilder:
+                                                  (_, opacity, __, child) =>
+                                                      FadeTransition(
+                                                        opacity: opacity,
+                                                        child: child,
+                                                      ),
+                                            ),
+                                          );
+                                        },
                                         // onPressed: levelAvailable >= index
                                         //     ? () {
                                         //         log('nnn ${levels[index]}');

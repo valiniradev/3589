@@ -1,3 +1,5 @@
+import 'package:chicknguess/navigator/app_navigator.dart';
+import 'package:chicknguess/view/daily_bonus_screen/daily_bonus_screen.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app_core/desing/assets.dart' show Assets;
@@ -22,13 +24,7 @@ class BottomNavBar extends StatelessWidget {
                 children: [
                   SizedBox(
                     height: AppSize.strtBtnSize,
-                    // child: IconButton(
-                    //   onPressed: (){},
 
-                    //   icon: Image.asset(
-                    //    Assets.btnAchives
-                    //   ),
-                    // ),
                   ),
                   SizedBox(
                     height: AppSize.strtBtnSize,
@@ -46,7 +42,7 @@ class BottomNavBar extends StatelessWidget {
                   SizedBox(
                     height: AppSize.strtBtnSize,
                     child: IconButton(
-                      onPressed: (){},
+                      onPressed: ()=>context.push(DailyBonusScreen.route),
 
                       icon: Image.asset(
                        Assets.btnDailyBonus

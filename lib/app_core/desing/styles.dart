@@ -24,6 +24,7 @@ final textGreyShadows = [
 final textDarkGreyShadows = [
   Shadow(offset: Offset(1, 1), color: AppColors.main.darkGrey),
 ];
+
 final textWhiteShadows = [
   Shadow(offset: Offset(1, 2), color: AppColors.main.white),
 ];
@@ -133,6 +134,7 @@ class _TinyBody {
     letterSpacing: 1,
     color: AppColors.text.primary,
   );
+
   final TextStyle m = TextStyle(
     fontFamily: _fontFranklin,
     fontWeight: FontWeight.w500,

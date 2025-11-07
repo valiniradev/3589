@@ -34,9 +34,16 @@ class Assets {
   static const btnShop = '$mainPath/startBtns/btnShop.webp';
 
   // titles
-  static const profile = '$mainPath/titles/profile.webp';
-  static const menu = '$mainPath/titles/menu.webp';
-  static const settings = '$mainPath/titles/settings.webp';
+  static const achievementTitle = '$mainPath/titles/achievement.webp';
+  static const dailyBonusTitle = '$mainPath/titles/bonus.webp';
+  static const infoTitle = '$mainPath/titles/info.webp';
+  static const menuTitle = '$mainPath/titles/menu.webp';
+
+  static const policyTitle = '$mainPath/titles/policy.webp';
+  static const profileTitle = '$mainPath/titles/profile.webp';
+  static const settingsTitle = '$mainPath/titles/settings.webp';
+  static const shopTitle = '$mainPath/titles/shop.webp';
+  static const termsTitle = '$mainPath/titles/terms.webp';
 
   // other
   static const menuHolder = '$mainPath/other/menuHolder.webp';
@@ -44,5 +51,4 @@ class Assets {
   static const balanceHolder = '$mainPath/other/balanceHolder.webp';
   static const mysteryHolder = '$mainPath/other/mysteryHolder.webp';
   static const imageHolder = '$mainPath/other/imageHolder.webp';
-
 }

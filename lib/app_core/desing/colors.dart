@@ -20,6 +20,7 @@ class _Main {
   final Color whiteTransperent = const Color.fromARGB(145, 255, 255, 255);
   final Color grey = const Color.fromARGB(255, 150, 150, 150);
   final Color darkGrey = const Color.fromARGB(255, 59, 59, 59);
+  final Color brown = const Color.fromARGB(255, 78, 44, 14);
 }
 
 class _AccentColors {

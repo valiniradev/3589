@@ -26,7 +26,6 @@ class _CountdownTimerState extends State<CountdownTimer> {
       if (_remainingDuration.inSeconds == 0) {
         timer.cancel();
         // Handle timer end (e.g., show a message)
-        print("Countdown finished!");
       } else {
         setState(() {
           _remainingDuration = _remainingDuration - const Duration(seconds: 1);
