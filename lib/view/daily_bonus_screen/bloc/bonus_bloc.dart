@@ -43,7 +43,7 @@ class BonusBloc extends Bloc<BonusEvent, BonusState> {
   _onResetAvailableEvent(_, Emitter<BonusState> emit) async {
     int daysCount = _dailyBonusRepository.getDaysCount();
     if (daysCount == 7) {
-      _achievementsRepository.setSevenCountStartGame();
+      _achievementsRepository.setDailyDigger(true);
     }
     if (daysCount == 30) {
       daysCount = 0;

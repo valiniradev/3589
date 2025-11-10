@@ -59,7 +59,6 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
           AchievementWidget(
             description: achievementData[0].description,
             rewards: achievementData[0].reward,
-
             available: state.eggCracker,
           ),
           AchievementWidget(

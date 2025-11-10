@@ -13,7 +13,7 @@ class AchievementsBloc extends Bloc<AchievementsEvent, AchievementsState> {
     _achievementsRepository = AchievementsRepository(preferences: prefs);
     on<AchievementsInitEvent>(_onAchievementsInitial);
     add(AchievementsInitEvent());
-    // on<DailyDiggerEvent>();
+    on<DailyDiggerEvent>(_onDailyDiggerEvent);
     on<BeginnerLuckEvent>(_onBeginnerLuckEvent);
     on<EggCrackerEvent>(_onEggCrackerEvent);
   }
@@ -39,22 +39,22 @@ class AchievementsBloc extends Bloc<AchievementsEvent, AchievementsState> {
     BeginnerLuckEvent event,
     Emitter<AchievementsState> emit,
   ) async {
-    await _achievementsRepository.setBeginnerLuck();
-    emit(state.copyWith(beginnerLuck: true));
+    await _achievementsRepository.setBeginnerLuck(event.value);
+    emit(state.copyWith(beginnerLuck: event.value));
   }
 
   _onEggCrackerEvent(
     EggCrackerEvent event,
     Emitter<AchievementsState> emit,
   ) async {
-    await _achievementsRepository.setBeginnerLuck();
-    emit(state.copyWith(eggCracker: true));
+    await _achievementsRepository.setEggCracker(event.value);
+    emit(state.copyWith(eggCracker: event.value));
   }
 
-  // _onDailyDiggerEvent(
-  //   DailyDiggerEvent event,
-  //   Emitter<AchievementsState> emit,
-  // ) {
+  _onDailyDiggerEvent(
+    DailyDiggerEvent event,
+    Emitter<AchievementsState> emit,
+  ) {
 
-  // }
+  }
 }

@@ -1,5 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../app_core/desing/assets.dart' show Assets;
+
 class GameRepository {
   final SharedPreferences _preferences;
   static const String _bgCardSkinKey = 'bg-card-skin';
@@ -12,8 +14,8 @@ class GameRepository {
     await _preferences.setString(_bgCardSkinKey, newBallSkin);
   }
 
-  getCardBgSkin() {
-    return _preferences.getString(_bgCardSkinKey);
+  String getCardBgSkin() {
+    return _preferences.getString(_bgCardSkinKey) ?? Assets.backCardOne;
   }
 
   Future<void> updateLevel(int level) async {

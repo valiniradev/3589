@@ -1,5 +1,4 @@
 import 'dart:async' show Timer;
-import 'dart:developer';
 
 import 'package:chicknguess/navigator/app_navigator.dart';
 import 'package:chicknguess/view/game_screen/bloc/game_bloc.dart';
@@ -143,7 +142,6 @@ class _ShopScreenState extends State<ShopScreen> {
                                       );
                                       showToastGreate();
                                     }
-                                    log('loooong');
                                   },
                                   child: BackCardItem(
                                     height: 190,

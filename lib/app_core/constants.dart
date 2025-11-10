@@ -418,3 +418,9 @@ final List<Map<String, dynamic>> achievements = [
     "reward": 50,
   },
 ];
+
+
+ const int firstLevel = 9;
+ const int secondLevel = 16;
+ const int thirdLevel = 16;
+ const int fourthFifthSixthLevel = 25;

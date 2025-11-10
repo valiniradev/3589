@@ -51,6 +51,8 @@ class Assets {
   static const balanceHolder = '$mainPath/other/balanceHolder.webp';
   static const mysteryHolder = '$mainPath/other/mysteryHolder.webp';
   static const imageHolder = '$mainPath/other/imageHolder.webp';
+  static const loseSplash = '$mainPath/other/loseSplash.webp';
+  static const wonSplash = '$mainPath/other/winSplash.webp';
 
   // eggs
   static const eggFull = '$mainPath/eggs/full.webp';

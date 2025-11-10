@@ -23,7 +23,7 @@ class _TermsOfUseScreenState extends State<TermsOfUseScreen> {
   void initState() {
     super.initState();
     _termsOgUseUrl =
-        'https://docs.google.com/document/d/1_heduf68DyxXX7NufqQHL8kYDEaXupuxlB623sKVi6k/edit?tab=t.0';
+        'https://doc-hosting.flycricket.io/country-riddle-terms-of-use/2e99f4cd-6244-4145-af54-d0823befdcf4/terms';
   }
 
   @override
@@ -50,7 +50,7 @@ class _TermsOfUseScreenState extends State<TermsOfUseScreen> {
                   height: constraints.maxHeight * 0.7,
                   width: constraints.maxWidth,
                   child: Padding(
-                  padding: const EdgeInsets.all(56),
+                    padding: const EdgeInsets.all(56),
                     child: ClipRRect(
                       borderRadius: BorderRadius.all(
                         const Radius.circular(24.0),

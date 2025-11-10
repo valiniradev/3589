@@ -9,8 +9,20 @@ class AchievementsEvent extends Equatable {
 
 class AchievementsInitEvent extends AchievementsEvent {}
 
-class DailyDiggerEvent extends AchievementsEvent {}
+class DailyDiggerEvent extends AchievementsEvent {
+  final bool value;
 
-class EggCrackerEvent extends AchievementsEvent {}
+  const DailyDiggerEvent({required this.value});
+}
 
-class BeginnerLuckEvent extends AchievementsEvent {}
+class EggCrackerEvent extends AchievementsEvent {
+  final bool value;
+
+  const EggCrackerEvent({required this.value});
+}
+
+class BeginnerLuckEvent extends AchievementsEvent {
+  final bool value;
+
+  const BeginnerLuckEvent({required this.value});
+}

@@ -10,27 +10,27 @@ class AchievementsRepository {
   static const beginnerLuckKey = 'beginnerLuck';
   static const dailyDiggerKey = 'dailyDigger';
 
-  Future<void> setEggCracker() async {
-    await _preferences.setBool(eggCrackerKey, true);
+  Future<void> setEggCracker(bool value) async {
+    await _preferences.setBool(eggCrackerKey, value);
   }
 
   bool getEggCracker() {
     return _preferences.getBool(eggCrackerKey) ?? false;
   }
 
-  Future<void> setBeginnerLuck() async {
-    await _preferences.setBool(beginnerLuckKey, true);
+  Future<void> setBeginnerLuck(bool value) async {
+    await _preferences.setBool(beginnerLuckKey, value);
   }
 
   bool getBeginnerLuck() {
     return _preferences.getBool(beginnerLuckKey) ?? false;
   }
 
+  Future<void> setDailyDigger(bool value) async {
+    await _preferences.setBool(dailyDiggerKey, value);
+  }
   bool getDailyDigger() {
     return _preferences.getBool(dailyDiggerKey) ?? false;
   }
 
-  Future<void> setSevenCountStartGame() async {
-    await _preferences.setBool(dailyDiggerKey, true);
-  }
 }

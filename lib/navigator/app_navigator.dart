@@ -17,6 +17,7 @@ import '../view/policy_screen/policy_screen.dart' show PolicyScreen;
 import '../view/settings_screen/settings_screen.dart' show SettingsScreen;
 import '../view/shop_screen/shop_screen.dart' show ShopScreen;
 import '../view/terms_screen/terms_screen.dart' show TermsOfUseScreen;
+import '../view/won_lose_screen/won_lose_screen.dart' show WonLoseScreen;
 
 sealed class AppNavigator {
   const AppNavigator._();
@@ -64,7 +65,7 @@ sealed class AppNavigator {
         );
       case PlayingScreen.route:
         return PageTransition(
-          child: PlayingScreen(choosedLevel: 0),
+          child: PlayingScreen(choosedLevel: 0, cardBack: '',),
           isIos: false,
           duration: Durations.medium1,
           type: PageTransitionType.fade,
@@ -107,6 +108,13 @@ sealed class AppNavigator {
       case AchievementsScreen.route:
         return PageTransition(
           child: AchievementsScreen(),
+          isIos: false,
+          duration: Durations.medium1,
+          type: PageTransitionType.fade,
+        );
+      case WonLoseScreen.route:
+        return PageTransition(
+          child: WonLoseScreen(won: false),
           isIos: false,
           duration: Durations.medium1,
           type: PageTransitionType.fade,

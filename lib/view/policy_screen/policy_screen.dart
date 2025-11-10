@@ -22,7 +22,7 @@ class _PolicyScreenState extends State<PolicyScreen> {
   @override
   void initState() {
     super.initState();
-    _policyUrl = 'https://chickguessprivacypolicy.free.site.pro/';
+    _policyUrl = 'https://doc-hosting.flycricket.io/country-riddle-privacy-policy/5650ff4f-73ac-4e29-b186-5b5c8a09ca94/privacy';
   }
 
   @override

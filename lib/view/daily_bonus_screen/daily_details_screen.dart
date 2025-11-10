@@ -1,4 +1,3 @@
-
 import 'package:chicknguess/app_core/desing/styles.dart';
 import 'package:chicknguess/app_core/desing/texts.dart';
 import 'package:chicknguess/navigator/app_navigator.dart';
@@ -170,7 +169,7 @@ class _DailyDetailsScreenState extends State<DailyDetailsScreen> {
                                             TapEvent(),
                                           );
                                           context.read<AchievementsBloc>().add(
-                                            EggCrackerEvent(),
+                                            EggCrackerEvent(value: true),
                                           );
                                         }
                                       }

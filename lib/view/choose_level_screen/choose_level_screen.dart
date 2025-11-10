@@ -5,7 +5,7 @@ import 'package:chicknguess/view/game_screen/bloc/game_bloc.dart';
 import 'package:chicknguess/view/game_screen/playing_screen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart' show BlocSelector;
+import 'package:flutter_bloc/flutter_bloc.dart' show BlocBuilder;
 
 import '../../app_core/constants.dart' show blackAndWhiteFilter;
 import '../../app_core/desing/assets.dart' show Assets;
@@ -26,6 +26,7 @@ class ChooseLevelScreen extends StatefulWidget {
 
 class _ChooseLevelScreenState extends State<ChooseLevelScreen> {
   late int levelAvailable;
+  late String backCard;
 
   final levels = [
     AppTexts.beginner,
@@ -38,11 +39,11 @@ class _ChooseLevelScreenState extends State<ChooseLevelScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocSelector<GameBloc, GameState, int>(
-      selector: (state) => state.level,
-      builder: (context, level) {
-        levelAvailable = level;
-        log('nnn levelAvailable $levelAvailable');
+    return BlocBuilder<GameBloc, GameState>(
+      builder: (context, state) {
+        backCard = state.cardBg;
+        levelAvailable = state.level;
+
         return Scaffold(
           resizeToAvoidBottomInset: false,
           body: Background(
@@ -101,6 +102,7 @@ class _ChooseLevelScreenState extends State<ChooseLevelScreen> {
                                             PageRouteBuilder(
                                               pageBuilder: (_, __, ___) =>
                                                   PlayingScreen(
+                                                    cardBack: backCard,
                                                     choosedLevel: index,
                                                   ),
 
@@ -124,6 +126,7 @@ class _ChooseLevelScreenState extends State<ChooseLevelScreen> {
                                         //           PageRouteBuilder(
                                         //             pageBuilder: (_, __, ___) =>
                                         //                 PlayingScreen(
+                                        //                   cardBack: backCard,
                                         //                   choosedLevel: index,
                                         //                 ),
 

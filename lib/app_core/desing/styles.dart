@@ -96,7 +96,7 @@ class _ButtonBody {
    final TextStyle xs = TextStyle(
     fontFamily: _fontFranklin,
     fontWeight: FontWeight.w700,
-    fontSize: 24,
+    fontSize: 22,
     letterSpacing: 0.7,
     shadows: textDarkGreyShadows,
     color: AppColors.text.primary,
@@ -163,7 +163,7 @@ class _TinyBody {
   final TextStyle xl = TextStyle(
     fontFamily: _fontFranklin,
     fontWeight: FontWeight.w500,
-    fontSize: 24,
+    fontSize: 22,
     letterSpacing: 0.4,
     color: AppColors.accent.secondary,
     shadows: textWhiteShadows,

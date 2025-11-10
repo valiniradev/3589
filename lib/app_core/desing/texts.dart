@@ -7,10 +7,15 @@ sealed class AppTexts {
   static const String terms = 'Terms Of Use';
 
   //
-  static const String tapToStart = 'tap to start';
+  static const String tapOnCard = 'tap on card';
   static const String tap = 'Tap';
   static const String exit = 'Exit';
   static const String day = 'Day';
+  static const String gameOver = 'Game Over';
+  static const String restart = 'Restart';
+  static const String tryAgain = 'Try Again';
+  static const String nextLevel = 'Next Level';
+  static const String oopsNope = 'Ooops! Nope!';
 
   static const String changePhoto = 'Choose photo';
   static const String userName = 'USERNAME';

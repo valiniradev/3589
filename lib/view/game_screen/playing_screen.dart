@@ -2,6 +2,7 @@ import 'dart:async' show Timer;
 import 'dart:developer';
 
 import 'package:chicknguess/app_core/constants.dart';
+import 'package:chicknguess/app_core/desing/colors.dart' show AppColors;
 import 'package:chicknguess/app_core/desing/styles.dart';
 import 'package:chicknguess/app_core/desing/texts.dart';
 import 'package:chicknguess/navigator/app_navigator.dart';
@@ -9,17 +10,25 @@ import 'package:chicknguess/view/game_screen/bloc/game_bloc.dart';
 import 'package:chicknguess/view/game_screen/model/guess_card.dart';
 import 'package:chicknguess/view/game_screen/widgets/playing_background.dart';
 import 'package:chicknguess/view/global_widgets/image_holder.dart';
+import 'package:chicknguess/view/won_lose_screen/won_lose_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart' show BlocSelector;
+import 'package:flutter_bloc/flutter_bloc.dart' show BlocSelector, ReadContext;
 import 'package:flutter_flip_card/flutter_flip_card.dart';
+import 'package:toast/toast.dart' show ToastContext, Toast;
 
 import '../../app_core/desing/assets.dart' show Assets;
+
 import 'widgets/card_widget.dart' show CardWidget;
 
 class PlayingScreen extends StatefulWidget {
-  const PlayingScreen({super.key, required this.choosedLevel});
+  const PlayingScreen({
+    super.key,
+    required this.choosedLevel,
+    required this.cardBack,
+  });
   static const route = '/playing';
   final int choosedLevel;
+  final String cardBack;
 
   @override
   State<PlayingScreen> createState() => _PlayingScreenState();
@@ -28,8 +37,12 @@ class PlayingScreen extends StatefulWidget {
 class _PlayingScreenState extends State<PlayingScreen>
     with TickerProviderStateMixin {
   int _choosedLevel = 0;
+  String _backCard = '';
   int _grid = 0;
   int _mysteryNumber = 0;
+  int _needToGuessCount = 0;
+  int _userGuessedCount = 0;
+  int _userNotGuessedCount = 0;
   late AnimationController _controller;
   late Animation<double> _animation;
   late int _durationInSeconds;
@@ -37,23 +50,31 @@ class _PlayingScreenState extends State<PlayingScreen>
   int seconds = 0;
   late Timer _timer;
   bool timerInits = false;
-  bool isTappedOnCard = false;
+  bool isTappedToStart = false;
   late Duration _remainingDuration;
   bool canChangeMystery = false;
+  bool guessed = false;
 
   List<GuessCard> startCards = [];
   List<GuessCard> quessCard = [];
-  List<int> numBegginer = [4, 15, 8, 26, 33, 28];
+  // List<int> numBegginer = [4, 15, 8, 26, 33, 28];
+  final textStyle = TextStyle(
+    fontFamily: 'Franklin',
+    fontWeight: FontWeight.w200,
+    fontSize: 17,
+    letterSpacing: 1,
+    color: AppColors.main.brown,
+  );
 
   @override
   void initState() {
+    ToastContext().init(context);
     _choosedLevel = widget.choosedLevel;
+    _backCard = widget.cardBack;
     log('_choosedLevel $_choosedLevel');
     startCards = cards
         .map((card) => GuessCard(card: card['card'], riddle: card['riddle']))
         .toList();
-
-    // startCards.shuffle();
     initCards(_choosedLevel);
     _controller = AnimationController(
       duration: const Duration(milliseconds: 300),
@@ -81,44 +102,54 @@ class _PlayingScreenState extends State<PlayingScreen>
       case 0:
         _grid = 3;
         _durationInSeconds = 7;
-        for (int i = 0; i < 9; i++) {
+        for (int i = 0; i < firstLevel; i++) {
           quessCard.add(startCards[i]);
-          log('${quessCard[i].card}');
-          log('${quessCard[i].riddle}');
         }
-        _mysteryNumber = quessCard.length - 1;
-        log('nnn _mysteryNumber $_mysteryNumber');
-        log('nnn quessCard.length ${quessCard.length}');
+        _needToGuessCount = 5;
         break;
       case 1:
         _grid = 4;
         _durationInSeconds = 5;
-        for (int i = 0; i < 16; i++) {
+        for (int i = 0; i < secondLevel; i++) {
           quessCard.add(startCards[i]);
-          log('${quessCard[i].card}');
-          log('${quessCard[i].riddle}');
         }
-        _mysteryNumber = quessCard.length - 1;
+        _needToGuessCount = 6;
         break;
       case 2:
         _grid = 4;
         _durationInSeconds = 3;
+        for (int i = 0; i < thirdLevel; i++) {
+          quessCard.add(startCards[i]);
+        }
 
+        _needToGuessCount = 6;
         break;
       case 3:
         _grid = 5;
         _durationInSeconds = 5;
+        for (int i = 0; i < fourthFifthSixthLevel; i++) {
+          quessCard.add(startCards[i]);
+        }
 
+        _needToGuessCount = 15;
         break;
       case 4:
         _grid = 5;
         _durationInSeconds = 3;
+        for (int i = 0; i < fourthFifthSixthLevel; i++) {
+          quessCard.add(startCards[i]);
+        }
 
+        _needToGuessCount = 15;
         break;
       case 5:
         _grid = 5;
         _durationInSeconds = 3;
+        for (int i = 0; i < fourthFifthSixthLevel; i++) {
+          quessCard.add(startCards[i]);
+        }
 
+        _needToGuessCount = 15;
         break;
       default:
     }
@@ -140,13 +171,19 @@ class _PlayingScreenState extends State<PlayingScreen>
   }
 
   void _startTimer() {
+    if (_mysteryNumber == quessCard.length) {
+      _pushOnWonLoseScreen(false);
+      return;
+    }
     setState(() {
-      _mysteryNumber -= 1;
       timerInits = true;
-      // canFlip = false;
     });
+    if (canChangeMystery) {
+      setState(() {
+        _mysteryNumber++;
+      });
+    }
     seconds = _remainingDuration.inSeconds;
-
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (seconds == 0) {
         timer.cancel();
@@ -159,7 +196,6 @@ class _PlayingScreenState extends State<PlayingScreen>
           seconds -= 1;
           _remainingDuration =
               (_remainingDuration - const Duration(seconds: 1));
-          log('${_remainingDuration.inSeconds}');
         });
       }
     });
@@ -178,6 +214,8 @@ class _PlayingScreenState extends State<PlayingScreen>
           body: PlayingBackground(
             child: LayoutBuilder(
               builder: (context, constraints) {
+                log('nnn ${constraints.maxWidth}');
+                final xsIphone = constraints.maxWidth < 400;
                 return Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
@@ -199,7 +237,7 @@ class _PlayingScreenState extends State<PlayingScreen>
                             children: [
                               ImageHolder(
                                 height: 60,
-                                width: 90,
+                                width: 105,
                                 child: Text(
                                   '$seconds',
                                   style: AppTextStyles.tinyBody(context).xl,
@@ -208,15 +246,18 @@ class _PlayingScreenState extends State<PlayingScreen>
                               SizedBox(width: 4),
                               ImageHolder(
                                 height: 60,
-                                width: 90,
+                                width: 105,
                                 child: Text(
-                                  '3/5',
+                                  '$_userGuessedCount/$_needToGuessCount',
                                   style: AppTextStyles.tinyBody(context).xl,
                                 ),
                               ),
                             ],
                           ),
-                          SizedBox(width: AppSize.iconSize, height: 90),
+                          SizedBox(
+                            width: xsIphone ? 20 : AppSize.iconSize,
+                            height: 90,
+                          ),
                         ],
                       ),
                     ),
@@ -234,28 +275,61 @@ class _PlayingScreenState extends State<PlayingScreen>
                               ),
                           itemBuilder: (ctx, index) {
                             return GestureDetector(
-                              onTap: () {
-                                if (quessCard[_mysteryNumber].card.toString() ==
-                                    quessCard[index].card.toString()) {
-                                  setState(() {
-                                    quessCard[index].flipped = true;
-                                    canChangeMystery = true;
-                                    _startTimer();
-                                  });
-                                  log('nnn YOU GUESS');
-                                  log(
-                                    '${Assets.cardsPath}${quessCard[index].riddle.toString()}.webp',
-                                  );
-                                }
-                                // if (canFlip) {
-                                //   Future.delayed(Durations.medium4).then((_) {
-                                //     setState(() {
-                                //       canFlip = false;
-                                //       _startTimer();
-                                //     });
-                                //   });
-                                // }
-                              },
+                              onTap: timerInits
+                                  ? () {
+                                      if (quessCard[_mysteryNumber].card
+                                              .toString() !=
+                                          quessCard[index].card.toString()) {
+                                        _showOopsToast();
+                                        _userNotGuessedCount++;
+                                        if (_userNotGuessedCount ==
+                                            _needToGuessCount) {
+                                          log('nnn YOU LOSE');
+                                          _pushOnWonLoseScreen(false);
+                                          return;
+                                        }
+                                        setState(() {
+                                          canChangeMystery = true;
+                                          if (timerInits) {
+                                            _remainingDuration = Duration(
+                                              seconds: _durationInSeconds,
+                                            );
+                                            _timer.cancel();
+                                            _startTimer();
+                                          }
+                                        });
+                                      }
+
+                                      if (quessCard[_mysteryNumber].card
+                                              .toString() ==
+                                          quessCard[index].card.toString()) {
+                                        setState(() {
+                                          _userGuessedCount++;
+                                          quessCard[index].flipped = true;
+                                          canChangeMystery = true;
+                                          if (timerInits) {
+                                            _remainingDuration = Duration(
+                                              seconds: _durationInSeconds,
+                                            );
+                                            _timer.cancel();
+                                            _startTimer();
+                                          }
+                                        });
+                                        if (_userGuessedCount ==
+                                            _needToGuessCount) {
+                                          _choosedLevel++;
+                                          context.read<GameBloc>().add(
+                                            LevelEvent(
+                                              levelValue: _choosedLevel,
+                                            ),
+                                          );
+
+                                          log('nnn YOU WOOOOOOON');
+                                          _pushOnWonLoseScreen(true);
+                                        }
+                                      }
+                                    }
+                                  : null,
                               child: Padding(
                                 padding: const EdgeInsets.only(
                                   left: 2,
@@ -291,7 +365,7 @@ class _PlayingScreenState extends State<PlayingScreen>
                                         )
                                       : SizedBox(
                                           child: Image.asset(
-                                            Assets.backCardTwo,
+                                            _backCard,
                                             fit: BoxFit.contain,
                                           ),
                                         ),
@@ -324,14 +398,14 @@ class _PlayingScreenState extends State<PlayingScreen>
                                     child: CardWidget(
                                       height: 100,
                                       width: 90,
-                                      image: Assets.backCardOne,
+                                      image: _backCard,
                                     ),
                                   );
                                 },
                               ),
                             ),
                             Text(
-                              AppTexts.tapToStart,
+                              AppTexts.tapOnCard,
                               style: AppTextStyles.tinyBody(context).xs,
                             ),
                           ],
@@ -356,7 +430,10 @@ class _PlayingScreenState extends State<PlayingScreen>
                                     right: 28,
                                   ),
                                   child: Text(
-                                    quessCard[_mysteryNumber].riddle.toString(),
+                                    timerInits
+                                        ? quessCard[_mysteryNumber].riddle
+                                              .toString()
+                                        : '',
                                     style: AppTextStyles.tinyBody(context).l,
                                   ),
                                 ),
@@ -376,5 +453,31 @@ class _PlayingScreenState extends State<PlayingScreen>
         );
       },
     );
+  }
+
+  _pushOnWonLoseScreen(bool won) {
+    Future.delayed(Durations.extralong4).then((_) {
+      Navigator.of(context).push(
+        PageRouteBuilder(
+          pageBuilder: (_, __, ___) => WonLoseScreen(won: won),
+          transitionDuration: const Duration(milliseconds: 250),
+          transitionsBuilder: (_, opacity, __, child) =>
+              FadeTransition(opacity: opacity, child: child),
+        ),
+      );
+    });
+  }
+
+  _showOopsToast() {
+    if (mounted) {
+      Toast.show(
+        backgroundColor: AppColors.accent.primary,
+        backgroundRadius: 10,
+        AppTexts.oopsNope,
+        gravity: 1,
+        duration: 1,
+        textStyle: textStyle,
+      );
+    }
   }
 }
