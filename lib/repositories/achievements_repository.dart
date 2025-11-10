@@ -6,41 +6,31 @@ class AchievementsRepository {
   AchievementsRepository({required SharedPreferences preferences})
     : _preferences = preferences;
 
-  static const startCountKey = 'startCount';
-  static const startTheGameThreeTimesKey = 'startTheGameThreeTimes';
-  //
-  static const pickUpBoombFiveTimesPerGameKey = 'pickUpBoombFiveTimes';
-  static const pickUpGhostFiveTimesPerGameKey = 'pickUpGhostFiveTimes';
-  static const pickUpCoinTenTimesPerGameKey = 'pickUpCoinTenTimes';
-  static const pickUpRocketTenTimesPerGameKey = 'pickUpRocketTenTimes';
-  //
-  static const reachHundredPointsKey = 'reachHundredPoints';
-  static const reachFiveHundredPointsKey = 'reachFiveHundredPoints';
-  static const reachThousandPointsKey = 'reachThousandPoints';
-  //
-  static const unlockAllBallsKey = 'unlockAllBalls';
+  static const eggCrackerKey = 'eggCracker';
+  static const beginnerLuckKey = 'beginnerLuck';
+  static const dailyDiggerKey = 'dailyDigger';
 
-  int? getCountStartGame() {
-    return _preferences.getInt(startCountKey);
+  Future<void> setEggCracker() async {
+    await _preferences.setBool(eggCrackerKey, true);
   }
 
-  Future<void> setCountStartGame(int value) async {
-    await _preferences.setInt(startCountKey, value);
+  bool getEggCracker() {
+    return _preferences.getBool(eggCrackerKey) ?? false;
   }
 
-  Future<void> setStatTheGameThreeTimes(bool value) async {
-    await _preferences.setBool(startTheGameThreeTimesKey, value);
+  Future<void> setBeginnerLuck() async {
+    await _preferences.setBool(beginnerLuckKey, true);
   }
 
-  bool? getStatTheGameThreeTimes() {
-    return _preferences.getBool(startTheGameThreeTimesKey);
+  bool getBeginnerLuck() {
+    return _preferences.getBool(beginnerLuckKey) ?? false;
   }
 
-  Future<void> setPickUpRocketTenTimesPerGame() async {
-    await _preferences.setBool(pickUpRocketTenTimesPerGameKey, true);
+  bool getDailyDigger() {
+    return _preferences.getBool(dailyDiggerKey) ?? false;
   }
 
-  bool? getPickUpRocketTenTimesPerGame() {
-    return _preferences.getBool(pickUpRocketTenTimesPerGameKey);
+  Future<void> setSevenCountStartGame() async {
+    await _preferences.setBool(dailyDiggerKey, true);
   }
 }

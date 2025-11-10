@@ -1,5 +1,7 @@
 import 'package:chicknguess/app_core/desing/texts.dart';
 import 'package:chicknguess/navigator/app_navigator.dart';
+import 'package:chicknguess/view/achievements_screen/bloc/achievements_bloc.dart';
+import 'package:chicknguess/view/daily_bonus_screen/bloc/bonus_bloc.dart';
 import 'package:chicknguess/view/game_screen/bloc/game_bloc.dart';
 import 'package:chicknguess/view/account_screen/bloc/account_bloc.dart';
 import 'package:flutter/material.dart';
@@ -34,12 +36,13 @@ class ChickGuessApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context)=> AccountBloc(prefs: prefs)),
-        BlocProvider(create: (context)=> GameBloc(prefs: prefs)),
-   ],
+        BlocProvider(create: (context) => AchievementsBloc(prefs: prefs)),
+        BlocProvider(create: (context) => AccountBloc(prefs: prefs)),
+        BlocProvider(create: (context) => GameBloc(prefs: prefs)),
+        BlocProvider(create: (context) => BonusBloc(prefs: prefs)),
+      ],
       child: RepositoryProvider(
         create: (context) => prefs,
         child: MaterialApp(

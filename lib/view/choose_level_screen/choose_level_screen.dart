@@ -7,6 +7,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart' show BlocSelector;
 
+import '../../app_core/constants.dart' show blackAndWhiteFilter;
 import '../../app_core/desing/assets.dart' show Assets;
 import '../../app_core/desing/styles.dart' show AppTextStyles;
 import '../../app_core/desing/texts.dart' show AppTexts;
@@ -169,27 +170,4 @@ class _ChooseLevelScreenState extends State<ChooseLevelScreen> {
       },
     );
   }
-
-  final blackAndWhiteFilter = ColorFilter.matrix(<double>[
-    0.2126,
-    0.7152,
-    0.0722,
-    0,
-    0,
-    0.2126,
-    0.7152,
-    0.0722,
-    0,
-    0,
-    0.2126,
-    0.7152,
-    0.0722,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    0,
-  ]);
 }

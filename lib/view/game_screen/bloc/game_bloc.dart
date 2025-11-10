@@ -20,11 +20,13 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     _balanceRepository = BalanceRepository(preferences: _prefs);
     _gameRepository = GameRepository(preferences: _prefs);
     on<InitialGameEvent>(_onInitialGameEvent);
+    add(InitialGameEvent());
     on<LevelEvent>(_onLevelEvent);
     on<CardBgEvent>(_onCardBgEvent);
+    on<BalanceUpdateEvent>(_onBalanceUpdateEvent);
   }
 
-  _onInitialGameEvent(InitialGameEvent event, Emitter emit) {
+  _onInitialGameEvent(InitialGameEvent event, Emitter<GameState> emit) {
     final balance = _balanceRepository.getBalance();
     final level = _gameRepository.getLevel();
     final cardBgSkin = _gameRepository.getCardBgSkin();
@@ -39,13 +41,25 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     );
   }
 
-  _onLevelEvent(LevelEvent event, Emitter emit) async {
+  _onLevelEvent(LevelEvent event, Emitter<GameState> emit) async {
     await _gameRepository.updateLevel(event.levelValue);
     emit(state.copyWith(level: event.levelValue));
   }
 
-  _onCardBgEvent(CardBgEvent event, Emitter emit) async {
+  _onCardBgEvent(CardBgEvent event, Emitter<GameState> emit) async {
     await _gameRepository.updateBgSkin(event.bgValue);
     emit(state.copyWith(cardBg: event.bgValue));
+  }
+
+  _onBalanceUpdateEvent(
+    BalanceUpdateEvent event,
+    Emitter<GameState> emit,
+  ) async {
+    await _balanceRepository.updateBalance(
+      value: event.value,
+      plus: event.plus,
+    );
+    final currentBalance = _balanceRepository.getBalance();
+    emit(state.copyWith(balance: currentBalance));
   }
 }

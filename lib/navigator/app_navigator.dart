@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 
+import '../view/achievements_screen/achievements_screen.dart'
+    show AchievementsScreen;
 import '../view/choose_level_screen/choose_level_screen.dart'
     show ChooseLevelScreen;
 import '../view/daily_bonus_screen/daily_bonus_screen.dart'
@@ -11,7 +13,10 @@ import '../view/game_screen/playing_screen.dart' show PlayingScreen;
 import '../view/loading_screen/loading_screen.dart';
 import '../view/menu_screen/menu_screen.dart' show MenuScreen;
 import '../view/account_screen/account_screen.dart' show AccountScreen;
+import '../view/policy_screen/policy_screen.dart' show PolicyScreen;
 import '../view/settings_screen/settings_screen.dart' show SettingsScreen;
+import '../view/shop_screen/shop_screen.dart' show ShopScreen;
+import '../view/terms_screen/terms_screen.dart' show TermsOfUseScreen;
 
 sealed class AppNavigator {
   const AppNavigator._();
@@ -73,7 +78,35 @@ sealed class AppNavigator {
         );
       case DailyDetailsScreen.route:
         return PageTransition(
-          child: DailyDetailsScreen(dayNum: 0),
+          child: DailyDetailsScreen(dayNum: 0, showWisdomOnStart: false),
+          isIos: false,
+          duration: Durations.medium1,
+          type: PageTransitionType.fade,
+        );
+      case TermsOfUseScreen.route:
+        return PageTransition(
+          child: TermsOfUseScreen(),
+          isIos: false,
+          duration: Durations.medium1,
+          type: PageTransitionType.fade,
+        );
+      case PolicyScreen.route:
+        return PageTransition(
+          child: PolicyScreen(),
+          isIos: false,
+          duration: Durations.medium1,
+          type: PageTransitionType.fade,
+        );
+      case ShopScreen.route:
+        return PageTransition(
+          child: ShopScreen(),
+          isIos: false,
+          duration: Durations.medium1,
+          type: PageTransitionType.fade,
+        );
+      case AchievementsScreen.route:
+        return PageTransition(
+          child: AchievementsScreen(),
           isIos: false,
           duration: Durations.medium1,
           type: PageTransitionType.fade,

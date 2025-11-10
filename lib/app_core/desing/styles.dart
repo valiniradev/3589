@@ -109,6 +109,7 @@ class TinyBody {
   late final TextStyle m;
   late final TextStyle l;
   late final TextStyle xl;
+  late final TextStyle wisdom;
 
   TinyBody(BuildContext context) {
     xs = _TinyBody().xs;
@@ -116,10 +117,18 @@ class TinyBody {
     m = _TinyBody().m;
     l = _TinyBody().l;
     xl = _TinyBody().xl;
+    wisdom = _TinyBody().wisdom;
   }
 }
 
 class _TinyBody {
+  final TextStyle wisdom = TextStyle(
+    fontFamily: _fontFranklin,
+    fontWeight: FontWeight.w500,
+    fontSize: 19,
+    letterSpacing: 1,
+    color: AppColors.main.brown,
+  );
   final TextStyle xs = TextStyle(
     fontFamily: _fontFranklin,
     fontWeight: FontWeight.w500,

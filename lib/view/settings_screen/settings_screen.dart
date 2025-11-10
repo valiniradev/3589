@@ -1,4 +1,6 @@
 import 'package:chicknguess/navigator/app_navigator.dart';
+import 'package:chicknguess/view/policy_screen/policy_screen.dart';
+import 'package:chicknguess/view/terms_screen/terms_screen.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_core/desing/assets.dart' show Assets;
@@ -60,7 +62,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             ),
                           ),
                           child: TextButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              context.push(PolicyScreen.route);
+                            },
                             child: Text(
                               AppTexts.privacyPolicy,
                               style: AppTextStyles.buttonBody(context).sYellow,
@@ -78,7 +82,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             ),
                           ),
                           child: TextButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              context.push(TermsOfUseScreen.route);
+                            },
                             child: Text(
                               AppTexts.terms,
                               style: AppTextStyles.buttonBody(context).sYellow,
