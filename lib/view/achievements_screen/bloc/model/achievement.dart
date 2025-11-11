@@ -2,7 +2,7 @@
 class Achievement {
   final String name;
   final String description;
-  final int reward;
+  final double reward;
   Achievement({
     required this.name,
     required this.description,

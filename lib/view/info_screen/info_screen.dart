@@ -68,6 +68,7 @@ class InfoScreen extends StatelessWidget {
                               ),
                             ),
                           ),
+                          SizedBox(height: 15,),
                           Text(
                             textAlign: TextAlign.center,
                             "Have fun!\n\n",

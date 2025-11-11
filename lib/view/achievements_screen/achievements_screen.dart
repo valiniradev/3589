@@ -3,9 +3,10 @@ import 'package:chicknguess/view/achievements_screen/bloc/achievements_bloc.dart
 import 'package:chicknguess/view/achievements_screen/bloc/model/achievement.dart'
     show Achievement;
 import 'package:chicknguess/view/achievements_screen/widgets/achievement_widget.dart';
+import 'package:chicknguess/view/game_screen/bloc/game_bloc.dart';
 import 'package:chicknguess/view/global_widgets/mystery_holder_container.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart' show BlocBuilder;
+import 'package:flutter_bloc/flutter_bloc.dart' show BlocBuilder, ReadContext;
 import 'package:toast/toast.dart' show ToastContext, Toast;
 
 import '../../app_core/constants.dart' show achievements, blackAndWhiteFilter;
@@ -139,6 +140,10 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
                                   if (!achievementsList[index].available) {
                                     showNotAvailableYet();
                                   }
+                                  if (achievementsList[index].available) {
+                                    context.read<GameBloc>().add(BalanceUpdateEvent(value: achievementsList[index].rewards, plus: true));
+                                    showNotGotCoins();
+                                  }
                                 },
                                 child: Padding(
                                   padding: const EdgeInsets.only(
@@ -189,6 +194,18 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
         AppTexts.notAvailableYet,
         gravity: 0,
         duration: 2,
+        textStyle: textStyle,
+      );
+    }
+  }
+  showNotGotCoins() {
+    if (mounted) {
+      Toast.show(
+        backgroundColor: AppColors.accent.primary,
+        backgroundRadius: 10,
+        AppTexts.gotCoins,
+        gravity: 0,
+        duration: 1,
         textStyle: textStyle,
       );
     }

@@ -25,6 +25,7 @@ sealed class AppTexts {
   static const String greate = 'Greate!';
   static const String tapLongPress = 'Tap long press to buy';
   static const String notAvailableYet = 'Not available yet';
+  static const String gotCoins = 'Got coins!';
   static const String notEnoughCoins = 'Not enough coins on balance!';
   // levels
   static const String beginner = 'Beginner';
