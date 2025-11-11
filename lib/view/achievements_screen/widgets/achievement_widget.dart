@@ -12,7 +12,7 @@ class AchievementWidget extends StatelessWidget {
     required this.available,
   });
   final String description;
-  final double rewards;
+  final int rewards;
   final bool available;
 
   @override

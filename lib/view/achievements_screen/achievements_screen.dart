@@ -44,7 +44,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
           (achievement) => Achievement(
             name: achievement['name'],
             description: achievement['description'],
-            reward: achievement['reward'],
+            reward: achievement['reward'] ,
           ),
         )
         .toList();
@@ -141,7 +141,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
                                     showNotAvailableYet();
                                   }
                                   if (achievementsList[index].available) {
-                                    context.read<GameBloc>().add(BalanceUpdateEvent(value: achievementsList[index].rewards, plus: true));
+                                    context.read<GameBloc>().add(BalanceUpdateEvent(value: achievementsList[index].rewards.toDouble(), plus: true));
                                     showNotGotCoins();
                                   }
                                 },
