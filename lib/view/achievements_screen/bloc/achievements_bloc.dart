@@ -54,7 +54,8 @@ class AchievementsBloc extends Bloc<AchievementsEvent, AchievementsState> {
   _onDailyDiggerEvent(
     DailyDiggerEvent event,
     Emitter<AchievementsState> emit,
-  ) {
-
+  ) async {
+    await _achievementsRepository.setDailyDigger(event.value);
+    emit(state.copyWith(dailyDigger: event.value));
   }
 }

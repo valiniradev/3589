@@ -79,163 +79,160 @@ class _AccountScreenState extends State<AccountScreen> {
 
                     Spacer(),
                     Container(
-                      height: constraints.maxHeight * 0.4,
-                      width: constraints.maxWidth * 0.99,
+                      height: constraints.maxHeight * 0.46,
+                      width: constraints.maxWidth,
                       decoration: BoxDecoration(
                         image: DecorationImage(
                           image: AssetImage(Assets.menuHolder),
                           fit: BoxFit.fill,
                         ),
                       ),
-                      child: SizedBox(
-                        height: 400,
-                        width: 300,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Center(
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  border: Border.all(
-                                    width: 2,
-                                    color: AppColors.text.primary,
-                                  ),
-                                  borderRadius: BorderRadius.circular(70),
-                                ),
-                                child: CircleAvatar(
-                                  maxRadius: 40,
-                                  backgroundImage: imageExist
-                                      ? Image.file(_image!).image
-                                      : AssetImage(Assets.coin),
-                                ),
-                              ),
-                            ),
-                            SizedBox(height: 4),
-                            Container(
-                              height: 42,
-                              width: 180,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Center(
+                            child: Container(
                               decoration: BoxDecoration(
                                 border: Border.all(
                                   width: 2,
                                   color: AppColors.text.primary,
                                 ),
-                                color: AppColors.accent.primary,
-                                borderRadius: BorderRadius.circular(22),
+                                borderRadius: BorderRadius.circular(70),
                               ),
-                              child: TextButton(
-                                onPressed: _pickPhoto,
-                                child: Text(
-                                  AppTexts.changePhoto,
-                                  style: AppTextStyles.tinyBody(
-                                    context,
-                                  ).m.apply(color: AppColors.main.white),
+                              child: CircleAvatar(
+                                maxRadius: 40,
+                                backgroundImage: imageExist
+                                    ? Image.file(_image!).image
+                                    : AssetImage(Assets.coin),
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: 4),
+                          Container(
+                            height: 42,
+                            width: 180,
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                width: 2,
+                                color: AppColors.text.primary,
+                              ),
+                              color: AppColors.accent.primary,
+                              borderRadius: BorderRadius.circular(22),
+                            ),
+                            child: TextButton(
+                              onPressed: _pickPhoto,
+                              child: Text(
+                                AppTexts.changePhoto,
+                                style: AppTextStyles.tinyBody(
+                                  context,
+                                ).m.apply(color: AppColors.main.white),
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: 12),
+                          Text(
+                            nameExist
+                                ? fromDBName
+                                : AppTexts.userName.toUpperCase(),
+                            style: AppTextStyles.tinyBody(context).l.apply(),
+                          ),
+                          Expanded(
+                            child: Container(
+                              
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  width: 2,
+                                  color: AppColors.accent.primary,
                                 ),
+                                borderRadius: BorderRadius.circular(70),
                               ),
-                            ),
-                            SizedBox(height: 14),
-                            Text(
-                              nameExist
-                                  ? fromDBName
-                                  : AppTexts.userName.toUpperCase(),
-                              style: AppTextStyles.tinyBody(context).l.apply(),
-                            ),
-                            Expanded(
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  border: Border.all(
-                                    width: 2,
-                                    color: AppColors.accent.primary,
+                              height: 60,
+                              width: 240,
+                              child: TextField(
+                                textCapitalization:
+                                    TextCapitalization.sentences,
+                                controller: controller,
+                                maxLines: 1,
+                                maxLength: 16,
+                                decoration: InputDecoration(
+                                  label: Text(AppTexts.enterName),
+                                  contentPadding: EdgeInsets.only(
+                                    left: 18,
+                                    right: 18,
+                                    bottom: 2,
                                   ),
-                                  borderRadius: BorderRadius.circular(70),
-                                ),
-                                height: 60,
-                                width: 240,
-                                child: TextField(
-                                  textCapitalization:
-                                      TextCapitalization.sentences,
-                                  controller: controller,
-                                  maxLines: 1,
-                                  maxLength: 16,
-                                  decoration: InputDecoration(
-                                    label: Text(AppTexts.enterName),
-                                    contentPadding: EdgeInsets.only(
-                                      left: 18,
-                                      right: 18,
-                                      bottom: 2,
+                                  counterText: '',
+                                  focusedBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      style: BorderStyle.solid,
+                                      width: 2,
+                                      color: AppColors.main.white,
                                     ),
-                                    counterText: '',
-                                    focusedBorder: OutlineInputBorder(
-                                      borderSide: BorderSide(
-                                        style: BorderStyle.solid,
-                                        width: 2,
-                                        color: AppColors.main.white,
-                                      ),
-                                      borderRadius: BorderRadius.circular(30),
-                                    ),
-                                    enabledBorder: OutlineInputBorder(
-                                      borderSide: BorderSide(
-                                        style: BorderStyle.solid,
-                                        width: 2,
-                                        color: AppColors.main.white,
-                                      ),
-                                      borderRadius: BorderRadius.circular(30),
-                                    ),
-                                    fillColor: AppColors.main.white,
-                                    border: OutlineInputBorder(
-                                      borderSide: BorderSide(
-                                        style: BorderStyle.solid,
-                                        width: 2,
-                                        color: AppColors.accent.primary,
-                                      ),
-                                      borderRadius: BorderRadius.circular(30),
-                                    ),
-                                    filled: true,
+                                    borderRadius: BorderRadius.circular(30),
                                   ),
-                                  cursorColor: AppColors.main.grey,
-                                  keyboardType: TextInputType.name,
-                                  textDirection: TextDirection.ltr,
-                                  style: AppTextStyles.tinyBody(
-                                    context,
-                                  ).s.apply(color: AppColors.main.background),
-                                  onChanged: (value) {
-                                    setState(() {
-                                      accountName = value;
-                                    });
-                                  },
+                                  enabledBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      style: BorderStyle.solid,
+                                      width: 2,
+                                      color: AppColors.main.white,
+                                    ),
+                                    borderRadius: BorderRadius.circular(30),
+                                  ),
+                                  fillColor: AppColors.main.white,
+                                  border: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      style: BorderStyle.solid,
+                                      width: 2,
+                                      color: AppColors.accent.primary,
+                                    ),
+                                    borderRadius: BorderRadius.circular(30),
+                                  ),
+                                  filled: true,
+                                ),
+                                cursorColor: AppColors.main.grey,
+                                keyboardType: TextInputType.name,
+                                textDirection: TextDirection.ltr,
+                                style: AppTextStyles.tinyBody(
+                                  context,
+                                ).s.apply(color: AppColors.main.background),
+                                onChanged: (value) {
+                                  setState(() {
+                                    accountName = value;
+                                  });
+                                },
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: 14),
+                          AppButton(
+                            imageBtn: Assets.btnRectBtn,
+                            widget: Center(
+                              child: IconButton(
+                                onPressed: () {
+                                  if (accountName.isNotEmpty) {
+                                    context.read<AccountBloc>().add(
+                                      NameEvent(name: accountName),
+                                    );
+                                  }
+                                  if (imageToSave.isNotEmpty) {
+                                    context.read<AccountBloc>().add(
+                                      ImageEvent(image: imageToSave),
+                                    );
+                                  }
+                                  context.pop();
+                                },
+                                icon: Text(
+                                  AppTexts.save,
+                                  style: AppTextStyles.buttonBody(context).m,
                                 ),
                               ),
                             ),
-                            SizedBox(height: 10),
-                            AppButton(
-                              imageBtn: Assets.btnRectBtn,
-                              widget: Center(
-                                child: IconButton(
-                                  onPressed: () {
-                                    if (accountName.isNotEmpty) {
-                                      context.read<AccountBloc>().add(
-                                        NameEvent(name: accountName),
-                                      );
-                                    }
-                                    if (imageToSave.isNotEmpty) {
-                                      context.read<AccountBloc>().add(
-                                        ImageEvent(image: imageToSave),
-                                      );
-                                    }
-                                    context.pop();
-                                  },
-                                  icon: Text(
-                                    AppTexts.save,
-                                    style: AppTextStyles.buttonBody(context).m,
-                                  ),
-                                ),
-                              ),
-
-                              height: 70,
-                              width: 160,
-                            ),
-                            Spacer(flex: 2),
-                          ],
-                        ),
+                      
+                            height: 70,
+                            width: 160,
+                          ),
+                          Spacer(flex: 2),
+                        ],
                       ),
                     ),
                     Spacer(flex: 2),

@@ -41,7 +41,6 @@ sealed class AppSize {
   // static double padding = 8;
 }
 
-
 class Buttons {
   late final TextStyle l;
   late final TextStyle m;
@@ -59,7 +58,6 @@ class Buttons {
 }
 
 class _ButtonBody {
-  
   final TextStyle l = TextStyle(
     fontFamily: _fontFranklin,
     fontWeight: FontWeight.w700,
@@ -84,7 +82,7 @@ class _ButtonBody {
     shadows: textDarkGreyShadows,
     color: AppColors.text.primary,
   );
- 
+
   final TextStyle sYellow = TextStyle(
     fontFamily: _fontFranklin,
     fontWeight: FontWeight.w700,
@@ -93,7 +91,7 @@ class _ButtonBody {
     shadows: textWhiteShadows,
     color: AppColors.text.secondary,
   );
-   final TextStyle xs = TextStyle(
+  final TextStyle xs = TextStyle(
     fontFamily: _fontFranklin,
     fontWeight: FontWeight.w700,
     fontSize: 22,
@@ -148,11 +146,11 @@ class _TinyBody {
 
   final TextStyle m = TextStyle(
     fontFamily: _fontFranklin,
-    fontWeight: FontWeight.w500,
-    fontSize: 17,
+    fontWeight: FontWeight.w300,
+    fontSize: 16,
     letterSpacing: 0.4,
-    shadows: textDarkGreyShadows,
     color: AppColors.text.primary,
+    shadows: textDarkGreyShadows,
   );
   final TextStyle l = TextStyle(
     fontFamily: _fontFranklin,
@@ -167,7 +165,7 @@ class _TinyBody {
     fontWeight: FontWeight.w300,
     fontSize: 18,
     letterSpacing: 0.4,
-    color: AppColors.main.brown
+    color: AppColors.main.brown,
     // shadows: textDarkGreyShadows,
   );
   final TextStyle xl = TextStyle(

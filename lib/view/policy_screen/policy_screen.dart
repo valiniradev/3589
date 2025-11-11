@@ -36,7 +36,7 @@ class _PolicyScreenState extends State<PolicyScreen> {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 TopBarGroup(
-                  titlePath: Assets.termsTitle,
+                  titlePath: Assets.policyTitle,
                   leftIconPath: Assets.backIcon,
                   widget: SizedBox(height: 60),
                   leftIconCallback: context.pop,

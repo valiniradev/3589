@@ -6,6 +6,7 @@ import 'package:chicknguess/app_core/desing/colors.dart' show AppColors;
 import 'package:chicknguess/app_core/desing/styles.dart';
 import 'package:chicknguess/app_core/desing/texts.dart';
 import 'package:chicknguess/navigator/app_navigator.dart';
+import 'package:chicknguess/view/achievements_screen/bloc/achievements_bloc.dart';
 import 'package:chicknguess/view/game_screen/bloc/game_bloc.dart';
 import 'package:chicknguess/view/game_screen/model/guess_card.dart';
 import 'package:chicknguess/view/game_screen/widgets/playing_background.dart';
@@ -92,7 +93,7 @@ class _PlayingScreenState extends State<PlayingScreen>
       begin: 1.0,
       end: 1.10,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
-    startCards.shuffle();
+    // startCards.shuffle();
 
     super.initState();
   }
@@ -105,7 +106,7 @@ class _PlayingScreenState extends State<PlayingScreen>
   // advanced - 5x6 = 15 правильних, 3 sec
 
   initCards(int level) {
-    startCards.shuffle();
+    // startCards.shuffle();
     switch (level) {
       case 0:
         _grid = 3;
@@ -179,34 +180,49 @@ class _PlayingScreenState extends State<PlayingScreen>
   }
 
   void _startTimer() {
-    if (_mysteryNumber == quessCard.length) {
-      _pushOnWonLoseScreen(false);
-      return;
-    }
     setState(() {
       timerInits = true;
     });
-    if (canChangeMystery) {
+    if (_mysteryNumber == quessCard.length) {
+      Future.delayed(Durations.long1).then((_) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          Navigator.of(context).push(
+            PageRouteBuilder(
+              pageBuilder: (_, __, ___) => WonLoseScreen(won: false),
+              transitionDuration: const Duration(milliseconds: 250),
+              transitionsBuilder: (_, opacity, __, child) =>
+                  FadeTransition(opacity: opacity, child: child),
+            ),
+          );
+        });
+      });
+      return;
+    }
+
+    if (canChangeMystery && (_mysteryNumber < quessCard.length)) {
       setState(() {
         _mysteryNumber++;
+        log('_mysteryNumber++ $_mysteryNumber');
       });
     }
     seconds = _remainingDuration.inSeconds;
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (seconds == 0) {
-        timer.cancel();
-        log("Countdown finished!");
-        setState(() {
-          timerInits = false;
-        });
-      } else {
-        setState(() {
-          seconds -= 1;
-          _remainingDuration =
-              (_remainingDuration - const Duration(seconds: 1));
-        });
-      }
-    });
+    if (mounted) {
+      _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+        if (seconds == 0) {
+          timer.cancel();
+          log("Countdown finished!");
+          setState(() {
+            timerInits = false;
+          });
+        } else {
+          setState(() {
+            seconds -= 1;
+            _remainingDuration =
+                (_remainingDuration - const Duration(seconds: 1));
+          });
+        }
+      });
+    }
   }
 
   @override
@@ -224,6 +240,8 @@ class _PlayingScreenState extends State<PlayingScreen>
               builder: (context, constraints) {
                 log('nnn ${constraints.maxWidth}');
                 final xsIphone = constraints.maxWidth < 400;
+                log('nnn xsIphone $xsIphone');
+
                 return Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
@@ -293,7 +311,36 @@ class _PlayingScreenState extends State<PlayingScreen>
                                         if (_userNotGuessedCount ==
                                             _needToGuessCount) {
                                           log('nnn YOU LOSE');
-                                          _pushOnWonLoseScreen(false);
+                                          Future.delayed(Durations.long1).then((
+                                            _,
+                                          ) {
+                                            WidgetsBinding.instance
+                                                .addPostFrameCallback((_) {
+                                                  Navigator.of(context).push(
+                                                    PageRouteBuilder(
+                                                      pageBuilder:
+                                                          (_, __, ___) =>
+                                                              WonLoseScreen(
+                                                                won: false,
+                                                              ),
+                                                      transitionDuration:
+                                                          const Duration(
+                                                            milliseconds: 250,
+                                                          ),
+                                                      transitionsBuilder:
+                                                          (
+                                                            _,
+                                                            opacity,
+                                                            __,
+                                                            child,
+                                                          ) => FadeTransition(
+                                                            opacity: opacity,
+                                                            child: child,
+                                                          ),
+                                                    ),
+                                                  );
+                                                });
+                                          });
                                           return;
                                         }
                                         setState(() {
@@ -306,6 +353,7 @@ class _PlayingScreenState extends State<PlayingScreen>
                                             _startTimer();
                                           }
                                         });
+                                        return;
                                       }
 
                                       if (quessCard[_mysteryNumber].card
@@ -332,15 +380,65 @@ class _PlayingScreenState extends State<PlayingScreen>
                                               plus: true,
                                             ),
                                           );
+                                          switch (_choosedLevel) {
+                                            case 0:
+                                              context
+                                                  .read<AchievementsBloc>()
+                                                  .add(
+                                                    BeginnerLuckEvent(
+                                                      value: true,
+                                                    ),
+                                                  );
+                                              break;
+                                            case 1:
+                                              context
+                                                  .read<AchievementsBloc>()
+                                                  .add(
+                                                    DailyDiggerEvent(
+                                                      value: true,
+                                                    ),
+                                                  );
+                                              break;
+                                            default:
+                                          }
                                           _choosedLevel++;
                                           context.read<GameBloc>().add(
                                             LevelEvent(
                                               levelValue: _choosedLevel,
                                             ),
                                           );
-
-                                          _pushOnWonLoseScreen(true);
+                                          Future.delayed(Durations.long1).then((
+                                            _,
+                                          ) {
+                                            WidgetsBinding.instance
+                                                .addPostFrameCallback((_) {
+                                                  Navigator.of(context).push(
+                                                    PageRouteBuilder(
+                                                      pageBuilder:
+                                                          (_, __, ___) =>
+                                                              WonLoseScreen(
+                                                                won: true,
+                                                              ),
+                                                      transitionDuration:
+                                                          const Duration(
+                                                            milliseconds: 250,
+                                                          ),
+                                                      transitionsBuilder:
+                                                          (
+                                                            _,
+                                                            opacity,
+                                                            __,
+                                                            child,
+                                                          ) => FadeTransition(
+                                                            opacity: opacity,
+                                                            child: child,
+                                                          ),
+                                                    ),
+                                                  );
+                                                });
+                                          });
                                         }
+                                        return;
                                       }
                                     }
                                   : null,
@@ -448,7 +546,9 @@ class _PlayingScreenState extends State<PlayingScreen>
                                         ? quessCard[_mysteryNumber].riddle
                                               .toString()
                                         : '',
-                                    style: AppTextStyles.tinyBody(context).l,
+                                    style: xsIphone
+                                        ? AppTextStyles.tinyBody(context).m
+                                        : AppTextStyles.tinyBody(context).l,
                                   ),
                                 ),
                               ),
@@ -467,19 +567,6 @@ class _PlayingScreenState extends State<PlayingScreen>
         );
       },
     );
-  }
-
-  _pushOnWonLoseScreen(bool won) {
-    Future.delayed(Durations.extralong4).then((_) {
-      Navigator.of(context).push(
-        PageRouteBuilder(
-          pageBuilder: (_, __, ___) => WonLoseScreen(won: won),
-          transitionDuration: const Duration(milliseconds: 250),
-          transitionsBuilder: (_, opacity, __, child) =>
-              FadeTransition(opacity: opacity, child: child),
-        ),
-      );
-    });
   }
 
   _showCoinsToast() {

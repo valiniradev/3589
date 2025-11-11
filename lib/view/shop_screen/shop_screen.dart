@@ -72,6 +72,7 @@ class _ShopScreenState extends State<ShopScreen> {
           body: Background(
             child: LayoutBuilder(
               builder: (context, constraints) {
+                final xsIphone = constraints.maxWidth < 400;
                 return Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
@@ -83,10 +84,10 @@ class _ShopScreenState extends State<ShopScreen> {
                       rightIconPath: '',
                       rightIconCallback: () {},
                     ),
-                    SizedBox(height: 10),
+                    SizedBox(height: 4),
                     BalanceHolder(
                       width: 140,
-                      height: 60,
+                      height: 55,
                       child: Padding(
                         padding: EdgeInsets.all(9),
                         child: Row(
@@ -104,13 +105,15 @@ class _ShopScreenState extends State<ShopScreen> {
                         ),
                       ),
                     ),
-                    SizedBox(height: 10),
+                    SizedBox(height: 4),
                     MysteryHolderContainer(
                       width: constraints.maxWidth,
-                      height: constraints.maxHeight * 0.7,
+                      height: xsIphone? constraints.maxHeight * 0.67 : constraints.maxHeight * 0.7,
                       child: SingleChildScrollView(
                         child: Padding(
-                          padding: const EdgeInsets.only(left: 48.0, right: 48),
+                          padding: xsIphone
+                              ? const EdgeInsets.only(left: 60.0, right: 60)
+                              : const EdgeInsets.only(left: 48.0, right: 48),
                           child: GridView.builder(
                             //  physics: NeverScrollableScrollPhysics(),
                             itemCount: cardBacks.length,
