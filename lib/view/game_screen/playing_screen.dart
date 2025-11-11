@@ -41,7 +41,7 @@ class _PlayingScreenState extends State<PlayingScreen>
   int _grid = 0;
   int _mysteryNumber = 0;
   int _needToGuessCount = 0;
-  int _userGuessedCount = 0;
+  double _userGuessedCount = 0;
   int _userNotGuessedCount = 0;
   late AnimationController _controller;
   late Animation<double> _animation;
@@ -65,6 +65,14 @@ class _PlayingScreenState extends State<PlayingScreen>
     letterSpacing: 1,
     color: AppColors.main.brown,
   );
+  final textStyleShowCoin = TextStyle(
+    fontFamily: 'Franklin',
+    fontWeight: FontWeight.w200,
+    fontSize: 30,
+    letterSpacing: 1,
+    shadows: textDarkGreyShadows,
+    color: AppColors.main.white,
+  );
 
   @override
   void initState() {
@@ -84,7 +92,7 @@ class _PlayingScreenState extends State<PlayingScreen>
       begin: 1.0,
       end: 1.10,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
-    // startCards.shuffle();
+    startCards.shuffle();
 
     super.initState();
   }
@@ -97,7 +105,7 @@ class _PlayingScreenState extends State<PlayingScreen>
   // advanced - 5x6 = 15 правильних, 3 sec
 
   initCards(int level) {
-    // startCards.shuffle();
+    startCards.shuffle();
     switch (level) {
       case 0:
         _grid = 3;
@@ -248,7 +256,7 @@ class _PlayingScreenState extends State<PlayingScreen>
                                 height: 60,
                                 width: 105,
                                 child: Text(
-                                  '$_userGuessedCount/$_needToGuessCount',
+                                  '${_userGuessedCount.toStringAsFixed(0)}/$_needToGuessCount',
                                   style: AppTextStyles.tinyBody(context).xl,
                                 ),
                               ),
@@ -303,6 +311,7 @@ class _PlayingScreenState extends State<PlayingScreen>
                                       if (quessCard[_mysteryNumber].card
                                               .toString() ==
                                           quessCard[index].card.toString()) {
+                                        _showCoinsToast();
                                         setState(() {
                                           _userGuessedCount++;
                                           quessCard[index].flipped = true;
@@ -317,6 +326,12 @@ class _PlayingScreenState extends State<PlayingScreen>
                                         });
                                         if (_userGuessedCount ==
                                             _needToGuessCount) {
+                                          context.read<GameBloc>().add(
+                                            BalanceUpdateEvent(
+                                              value: _userGuessedCount,
+                                              plus: true,
+                                            ),
+                                          );
                                           _choosedLevel++;
                                           context.read<GameBloc>().add(
                                             LevelEvent(
@@ -324,7 +339,6 @@ class _PlayingScreenState extends State<PlayingScreen>
                                             ),
                                           );
 
-                                          log('nnn YOU WOOOOOOON');
                                           _pushOnWonLoseScreen(true);
                                         }
                                       }
@@ -466,6 +480,19 @@ class _PlayingScreenState extends State<PlayingScreen>
         ),
       );
     });
+  }
+
+  _showCoinsToast() {
+    if (mounted) {
+      Toast.show(
+        backgroundColor: Colors.transparent,
+        backgroundRadius: 10,
+        AppTexts.plusOneCoin,
+        gravity: 1,
+        duration: 1,
+        textStyle: textStyleShowCoin,
+      );
+    }
   }
 
   _showOopsToast() {

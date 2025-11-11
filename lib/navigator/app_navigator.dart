@@ -10,6 +10,7 @@ import '../view/daily_bonus_screen/daily_bonus_screen.dart'
 import '../view/daily_bonus_screen/daily_details_screen.dart'
     show DailyDetailsScreen;
 import '../view/game_screen/playing_screen.dart' show PlayingScreen;
+import '../view/info_screen/info_screen.dart' show InfoScreen;
 import '../view/loading_screen/loading_screen.dart';
 import '../view/menu_screen/menu_screen.dart' show MenuScreen;
 import '../view/account_screen/account_screen.dart' show AccountScreen;
@@ -115,6 +116,13 @@ sealed class AppNavigator {
       case WonLoseScreen.route:
         return PageTransition(
           child: WonLoseScreen(won: false),
+          isIos: false,
+          duration: Durations.medium1,
+          type: PageTransitionType.fade,
+        );
+      case InfoScreen.route:
+        return PageTransition(
+          child: InfoScreen(),
           isIos: false,
           duration: Durations.medium1,
           type: PageTransitionType.fade,

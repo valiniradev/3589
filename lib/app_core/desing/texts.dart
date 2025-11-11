@@ -16,6 +16,7 @@ sealed class AppTexts {
   static const String tryAgain = 'Try Again';
   static const String nextLevel = 'Next Level';
   static const String oopsNope = 'Ooops! Nope!';
+  static const String plusOneCoin = '+1 coin!';
 
   static const String changePhoto = 'Choose photo';
   static const String userName = 'USERNAME';

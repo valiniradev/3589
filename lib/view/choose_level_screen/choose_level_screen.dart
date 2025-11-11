@@ -96,58 +96,58 @@ class _ChooseLevelScreenState extends State<ChooseLevelScreen> {
                                         ),
                                       ),
                                       child: CupertinoButton(
-                                        onPressed: () {
-                                          log('nnn ${levels[index]}');
-                                          Navigator.of(context).push(
-                                            PageRouteBuilder(
-                                              pageBuilder: (_, __, ___) =>
-                                                  PlayingScreen(
-                                                    cardBack: backCard,
-                                                    choosedLevel: index,
-                                                  ),
-
-                                              transitionDuration:
-                                                  const Duration(
-                                                    milliseconds: 250,
-                                                  ),
-                                              transitionsBuilder:
-                                                  (_, opacity, __, child) =>
-                                                      FadeTransition(
-                                                        opacity: opacity,
-                                                        child: child,
-                                                      ),
-                                            ),
-                                          );
-                                        },
-                                        // onPressed: levelAvailable >= index
-                                        //     ? () {
-                                        //         log('nnn ${levels[index]}');
-                                        //         Navigator.of(context).push(
-                                        //           PageRouteBuilder(
-                                        //             pageBuilder: (_, __, ___) =>
-                                        //                 PlayingScreen(
-                                        //                   cardBack: backCard,
-                                        //                   choosedLevel: index,
-                                        //                 ),
-
-                                        //             transitionDuration:
-                                        //                 const Duration(
-                                        //                   milliseconds: 250,
-                                        //                 ),
-                                        //             transitionsBuilder:
-                                        //                 (
-                                        //                   _,
-                                        //                   opacity,
-                                        //                   __,
-                                        //                   child,
-                                        //                 ) => FadeTransition(
-                                        //                   opacity: opacity,
-                                        //                   child: child,
-                                        //                 ),
+                                        // onPressed: () {
+                                        //   log('nnn ${levels[index]}');
+                                        //   Navigator.of(context).push(
+                                        //     PageRouteBuilder(
+                                        //       pageBuilder: (_, __, ___) =>
+                                        //           PlayingScreen(
+                                        //             cardBack: backCard,
+                                        //             choosedLevel: index,
                                         //           ),
-                                        //         );
-                                        //       }
-                                        //     : null,
+
+                                        //       transitionDuration:
+                                        //           const Duration(
+                                        //             milliseconds: 250,
+                                        //           ),
+                                        //       transitionsBuilder:
+                                        //           (_, opacity, __, child) =>
+                                        //               FadeTransition(
+                                        //                 opacity: opacity,
+                                        //                 child: child,
+                                        //               ),
+                                        //     ),
+                                        //   );
+                                        // },
+                                        onPressed: levelAvailable >= index
+                                            ? () {
+                                                log('nnn ${levels[index]}');
+                                                Navigator.of(context).push(
+                                                  PageRouteBuilder(
+                                                    pageBuilder: (_, __, ___) =>
+                                                        PlayingScreen(
+                                                          cardBack: backCard,
+                                                          choosedLevel: index,
+                                                        ),
+
+                                                    transitionDuration:
+                                                        const Duration(
+                                                          milliseconds: 250,
+                                                        ),
+                                                    transitionsBuilder:
+                                                        (
+                                                          _,
+                                                          opacity,
+                                                          __,
+                                                          child,
+                                                        ) => FadeTransition(
+                                                          opacity: opacity,
+                                                          child: child,
+                                                        ),
+                                                  ),
+                                                );
+                                              }
+                                            : null,
                                         child: Text(
                                           levels[index],
                                           style: AppTextStyles.buttonBody(

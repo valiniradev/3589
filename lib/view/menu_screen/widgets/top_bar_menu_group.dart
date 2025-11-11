@@ -1,6 +1,7 @@
 import 'package:chicknguess/app_core/desing/assets.dart';
 import 'package:chicknguess/navigator/app_navigator.dart';
 import 'package:chicknguess/view/account_screen/account_screen.dart';
+import 'package:chicknguess/view/info_screen/info_screen.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app_core/desing/styles.dart' show  AppSize;
@@ -61,7 +62,9 @@ class TopBarMenuGroup extends StatelessWidget {
                     height: AppSize.iconSize,
                     width: AppSize.iconSize,
                     child: IconButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        context.push(InfoScreen.route);
+                      },
                       icon: Image.asset(Assets.infoIcon, fit: BoxFit.contain),
                     ),
                   ),
