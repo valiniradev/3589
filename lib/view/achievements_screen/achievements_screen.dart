@@ -141,7 +141,8 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
                                     showNotAvailableYet();
                                   }
                                   if (achievementsList[index].available) {
-                                    context.read<GameBloc>().add(BalanceUpdateEvent(value: achievementsList[index].rewards.toDouble(), plus: true));
+                                    final newVal =  achievementsList[index].rewards.toDouble();
+                                    context.read<GameBloc>().add(BalanceUpdateEvent(value: newVal, plus: true));
                                     showNotGotCoins();
                                   }
                                 },
