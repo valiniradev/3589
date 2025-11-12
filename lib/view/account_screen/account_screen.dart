@@ -144,62 +144,66 @@ class _AccountScreenState extends State<AccountScreen> {
                                   width: 2,
                                   color: AppColors.accent.primary,
                                 ),
+                                color:AppColors.main.white,
                                 borderRadius: BorderRadius.circular(70),
                               ),
                               height: 60,
                               width: 240,
-                              child: TextField(
-                                textCapitalization:
-                                    TextCapitalization.sentences,
-                                controller: controller,
-                                maxLines: 1,
-                                maxLength: 16,
-                                decoration: InputDecoration(
-                                  label: Text(AppTexts.enterName),
-                                  contentPadding: EdgeInsets.only(
-                                    left: 18,
-                                    right: 18,
-                                    bottom: 2,
-                                  ),
-                                  counterText: '',
-                                  focusedBorder: OutlineInputBorder(
-                                    borderSide: BorderSide(
-                                      style: BorderStyle.solid,
-                                      width: 2,
-                                      color: AppColors.main.white,
+                              child: Center(
+                                child: TextField(
+                                  
+                                  textCapitalization:
+                                      TextCapitalization.sentences,
+                                  controller: controller,
+                                  maxLines: 1,
+                                  maxLength: 16,
+                                  decoration: InputDecoration(
+                                    label: Text(AppTexts.enterName),
+                                    contentPadding: EdgeInsets.only(
+                                      left: 18,
+                                      right: 18,
+                                      bottom: 0,
                                     ),
-                                    borderRadius: BorderRadius.circular(30),
-                                  ),
-                                  enabledBorder: OutlineInputBorder(
-                                    borderSide: BorderSide(
-                                      style: BorderStyle.solid,
-                                      width: 2,
-                                      color: AppColors.main.white,
+                                    counterText: '',
+                                    focusedBorder: OutlineInputBorder(
+                                      borderSide: BorderSide(
+                                        style: BorderStyle.solid,
+                                        width: 2,
+                                        color: AppColors.main.white,
+                                      ),
+                                      borderRadius: BorderRadius.circular(30),
                                     ),
-                                    borderRadius: BorderRadius.circular(30),
-                                  ),
-                                  fillColor: AppColors.main.white,
-                                  border: OutlineInputBorder(
-                                    borderSide: BorderSide(
-                                      style: BorderStyle.solid,
-                                      width: 2,
-                                      color: AppColors.accent.primary,
+                                    enabledBorder: OutlineInputBorder(
+                                      borderSide: BorderSide(
+                                        style: BorderStyle.solid,
+                                        width: 2,
+                                        color: AppColors.main.white,
+                                      ),
+                                      borderRadius: BorderRadius.circular(30),
                                     ),
-                                    borderRadius: BorderRadius.circular(30),
+                                    fillColor: AppColors.main.white,
+                                    border: OutlineInputBorder(
+                                      borderSide: BorderSide(
+                                        style: BorderStyle.solid,
+                                        width: 2,
+                                        color: AppColors.accent.primary,
+                                      ),
+                                      borderRadius: BorderRadius.circular(30),
+                                    ),
+                                    filled: true,
                                   ),
-                                  filled: true,
+                                  cursorColor: AppColors.main.grey,
+                                  keyboardType: TextInputType.name,
+                                  textDirection: TextDirection.ltr,
+                                  style: AppTextStyles.tinyBody(
+                                    context,
+                                  ).s.apply(color: AppColors.main.background),
+                                  onChanged: (value) {
+                                    setState(() {
+                                      accountName = value;
+                                    });
+                                  },
                                 ),
-                                cursorColor: AppColors.main.grey,
-                                keyboardType: TextInputType.name,
-                                textDirection: TextDirection.ltr,
-                                style: AppTextStyles.tinyBody(
-                                  context,
-                                ).s.apply(color: AppColors.main.background),
-                                onChanged: (value) {
-                                  setState(() {
-                                    accountName = value;
-                                  });
-                                },
                               ),
                             ),
                           ),
@@ -231,6 +235,7 @@ class _AccountScreenState extends State<AccountScreen> {
                             height: 60,
                             width: 150,
                           ),
+                          
                           Spacer(flex: 2),
                         ],
                       ),
