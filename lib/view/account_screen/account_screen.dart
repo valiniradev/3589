@@ -203,7 +203,7 @@ class _AccountScreenState extends State<AccountScreen> {
                               ),
                             ),
                           ),
-                          SizedBox(height: 14),
+                          SizedBox(height: 10),
                           AppButton(
                             imageBtn: Assets.btnRectBtn,
                             widget: Center(
@@ -223,13 +223,13 @@ class _AccountScreenState extends State<AccountScreen> {
                                 },
                                 icon: Text(
                                   AppTexts.save,
-                                  style: AppTextStyles.buttonBody(context).m,
+                                  style: AppTextStyles.buttonBody(context).s,
                                 ),
                               ),
                             ),
                       
-                            height: 70,
-                            width: 160,
+                            height: 60,
+                            width: 150,
                           ),
                           Spacer(flex: 2),
                         ],
